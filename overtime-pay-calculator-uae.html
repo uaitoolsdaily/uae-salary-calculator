@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Overtime Pay Calculator: 25% and 50% Rates</title>
+<meta name="description" content="Free UAE overtime pay calculator. Work out overtime pay from your basic salary at the 25% normal rate or 50% night and rest-day rate.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-salary-calculator/overtime-pay-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-salary-calculator/overtime-pay-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-salary-calculator/ar-overtime-pay-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is overtime calculated in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Hourly rate from basic salary (monthly basic ÷ 30 ÷ daily hours), plus at least 25% for normal overtime."}},{"@type":"Question","name":"What is the night overtime rate?","acceptedAnswer":{"@type":"Answer","text":"Between 10pm and 4am the premium is at least 50%, except for shift workers."}},{"@type":"Question","name":"Is overtime based on basic or total salary?","acceptedAnswer":{"@type":"Answer","text":"Basic salary."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Salary Calculators</a><a class="lang" href="ar-overtime-pay-calculator.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Overtime Pay Calculator</h1>
+<p class="lead">Enter your basic salary and overtime hours to see what you should be paid.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">Monthly basic salary (AED)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 5000">
+  <label for="hours">Working hours per day</label>
+  <input id="hours" name="hours" type="number" min="0" step="any" inputmode="decimal" placeholder="8" value="8">
+  <label for="ot">Overtime hours worked</label>
+  <input id="ot" name="ot" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10">
+  <label for="type">Type of overtime</label>
+  <select id="type" name="type"><option value="25">Normal (25% premium)</option><option value="50">Night, 10pm to 4am (50% premium)</option><option value="50">Rest day (50% premium)</option></select>
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> These tools give general guidance, not payroll or legal advice. Your contract and the UAE labour law (Decree-Law 33 of 2021 and its regulations) decide what you are actually owed. Check the official MoHRE guidance for your case.</div>
+<h2>UAE overtime rules in short</h2><ul><li>Overtime is calculated from your <strong>basic</strong> salary, not total pay with allowances.</li><li>Normal overtime pays the normal hourly rate plus at least <strong>25%</strong>.</li><li>Work between <strong>10pm and 4am</strong> pays at least <strong>50%</strong> extra. Shift workers are generally excluded from the night rate.</li><li>Work on a weekly rest day is paid at the normal rate plus 50%, or you get a substitute rest day.</li><li>Overtime should not normally exceed two hours a day.</li></ul><p>Example: basic AED 5,000, 8 hours a day: normal rate AED 20.83 an hour, so 10 hours of normal overtime pays AED 260.42.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How is overtime calculated in the UAE?</summary><p>Hourly rate from basic salary (monthly basic ÷ 30 ÷ daily hours), plus at least 25% for normal overtime.</p></details>
+<details><summary>What is the night overtime rate?</summary><p>Between 10pm and 4am the premium is at least 50%, except for shift workers.</p></details>
+<details><summary>Is overtime based on basic or total salary?</summary><p>Basic salary.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Salary breakdown calculator</a></li><li><a href="overtime-pay-calculator-uae.html">Overtime pay calculator</a></li><li><a href="salary-needed-to-live-in-uae.html">Salary needed to live in the UAE</a></li><li><a href="remittance-calculator.html">Money transfer calculator</a></li><li><a href="examples.html">Salary examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Salary Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value),h=parseFloat(f.hours.value),o=parseFloat(f.ot.value),p=parseFloat(f.type.value);
+if(!(b>0)||!(h>0)||h>24||!(o>0))return fail("Please enter basic salary, working hours and overtime hours.");
+var hr=b/30/h,rate=hr*(1+p/100),tot=rate*o;
+show('<div>Overtime pay</div><div class="big">'+money(tot)+'</div><table><tr><td>Normal hourly rate</td><td>'+money(hr)+'</td></tr><tr><td>Overtime hourly rate</td><td>'+money(rate)+'</td></tr><tr><td>Premium</td><td>'+p+'%</td></tr><tr><td>Overtime hours</td><td>'+o+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Money Transfer Calculator: How Much Will My Family Receive?</title>
+<meta name="description" content="Free money transfer calculator for UAE expats. Enter the amount, exchange rate and fee to see exactly how much your family receives.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-salary-calculator/remittance-calculator.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-salary-calculator/remittance-calculator.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-salary-calculator/ar-remittance-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I compare money transfer providers from the UAE?","acceptedAnswer":{"@type":"Answer","text":"Compare the final amount received after the exchange rate and fee, not the headline fee."}},{"@type":"Question","name":"Which exchange rate should I enter?","acceptedAnswer":{"@type":"Answer","text":"The live rate your provider shows when you send."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Salary Calculators</a><a class="lang" href="ar-remittance-calculator.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Money Transfer Calculator</h1>
+<p class="lead">Enter the exchange rate and fee from your provider to see how much arrives.</p>
+<form id="f" class="card" novalidate>
+  <label for="amount">Amount to send (AED)</label>
+  <input id="amount" name="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 2000">
+  <label for="rate">Exchange rate (units of the receiving currency per 1 AED)</label>
+  <input id="rate" name="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="from your provider">
+  <label for="fee">Transfer fee (AED)</label>
+  <input id="fee" name="fee" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="cur">Receiving currency (optional)</label>
+  <input id="cur" name="cur" type="text" maxlength="6" placeholder="INR, PKR, PHP...">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> These tools give general guidance, not payroll or legal advice. Your contract and the UAE labour law (Decree-Law 33 of 2021 and its regulations) decide what you are actually owed. Check the official MoHRE guidance for your case.</div>
+<h2>Compare transfer offers properly</h2><p>Enter the exchange rate and fee quoted by each provider to see exactly how much arrives. Rates move every day and each provider adds its own margin, so always use the live rate shown by the provider at the time of sending, not a number from an article.</p><ul><li>Compare the <strong>amount received</strong>, not just the fee. A "zero fee" transfer can hide a weaker rate.</li><li>Check the delivery time and whether the receiver is charged anything.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I compare money transfer providers from the UAE?</summary><p>Compare the final amount received after the exchange rate and fee, not the headline fee.</p></details>
+<details><summary>Which exchange rate should I enter?</summary><p>The live rate your provider shows when you send.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Salary breakdown calculator</a></li><li><a href="overtime-pay-calculator-uae.html">Overtime pay calculator</a></li><li><a href="salary-needed-to-live-in-uae.html">Salary needed to live in the UAE</a></li><li><a href="remittance-calculator.html">Money transfer calculator</a></li><li><a href="examples.html">Salary examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Salary Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=parseFloat(f.amount.value),r=parseFloat(f.rate.value),fee=parseFloat(f.fee.value)||0,c=(f.cur.value||"").trim()||"units";
+if(!(a>0)||!(r>0)||fee<0||fee>=a)return fail("Please enter a valid amount and exchange rate.");
+var got=(a-fee)*r,eff=(fee/a*100);
+show('<div>Amount the receiver gets</div><div class="big">'+got.toLocaleString("en-US",{maximumFractionDigits:2})+' '+c.replace(/</g,"")+'</div><table><tr><td>Amount sent</td><td>'+money(a)+'</td></tr><tr><td>Fee</td><td>'+money(fee)+'</td></tr><tr><td>Fee as % of amount</td><td>'+eff.toFixed(2)+'%</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Salary Do You Need to Live in the UAE? Budget Calculator</title>
+<meta name="description" content="Free UAE cost of living calculator. Enter your rent, food, transport and bills to see the monthly salary you need, with a savings target.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-salary-calculator/salary-needed-to-live-in-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-salary-calculator/salary-needed-to-live-in-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-salary-calculator/ar-salary-needed-to-live-in-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much salary is needed to live in Dubai?","acceptedAnswer":{"@type":"Answer","text":"It depends mostly on rent and family size. Add your own rent, food, transport and bills in the calculator."}},{"@type":"Question","name":"What share of salary should go on rent?","acceptedAnswer":{"@type":"Answer","text":"Roughly 30 to 40% or less is a common guide."}},{"@type":"Question","name":"Is there income tax to subtract?","acceptedAnswer":{"@type":"Answer","text":"No personal income tax applies to UAE salaries."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Salary Calculators</a><a class="lang" href="ar-salary-needed-to-live-in-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>How Much Salary Do I Need to Live in the UAE?</h1>
+<p class="lead">Add up your monthly costs and a savings goal to find the salary you need.</p>
+<form id="f" class="card" novalidate>
+  <label for="rent">Rent per month (AED)</label>
+  <input id="rent" name="rent" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 4000">
+  <label for="food">Food and groceries</label>
+  <input id="food" name="food" type="number" min="0" step="any" inputmode="decimal" placeholder="1500">
+  <label for="transport">Transport (fuel, metro, taxis)</label>
+  <input id="transport" name="transport" type="number" min="0" step="any" inputmode="decimal" placeholder="600">
+  <label for="utilities">Electricity, water and cooling</label>
+  <input id="utilities" name="utilities" type="number" min="0" step="any" inputmode="decimal" placeholder="500">
+  <label for="phone">Phone and internet</label>
+  <input id="phone" name="phone" type="number" min="0" step="any" inputmode="decimal" placeholder="300">
+  <label for="other">Other (leisure, insurance, family...)</label>
+  <input id="other" name="other" type="number" min="0" step="any" inputmode="decimal" placeholder="800">
+  <label for="save">Savings target (% of salary)</label>
+  <input id="save" name="save" type="number" min="0" step="any" inputmode="decimal" placeholder="10" value="10">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimates only.</strong> These tools give general guidance, not payroll or legal advice. Your contract and the UAE labour law (Decree-Law 33 of 2021 and its regulations) decide what you are actually owed. Check the official MoHRE guidance for your case.</div>
+<h2>How to use this</h2><p>Enter what you expect to spend each month, in AED. The tool adds a savings share and shows the take-home salary you need. Costs in Dubai, Abu Dhabi and Sharjah differ a lot, mainly in rent, so enter your own numbers rather than averages.</p><ul><li>A common rule of thumb is to keep rent at roughly <strong>30 to 40%</strong> of salary or less.</li><li>Check housing allowance, transport and health insurance in your offer before comparing salaries.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>How much salary is needed to live in Dubai?</summary><p>It depends mostly on rent and family size. Add your own rent, food, transport and bills in the calculator.</p></details>
+<details><summary>What share of salary should go on rent?</summary><p>Roughly 30 to 40% or less is a common guide.</p></details>
+<details><summary>Is there income tax to subtract?</summary><p>No personal income tax applies to UAE salaries.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Salary breakdown calculator</a></li><li><a href="overtime-pay-calculator-uae.html">Overtime pay calculator</a></li><li><a href="salary-needed-to-live-in-uae.html">Salary needed to live in the UAE</a></li><li><a href="remittance-calculator.html">Money transfer calculator</a></li><li><a href="examples.html">Salary examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Salary Calculators · <a href="privacy.html">Privacy</a> · Not financial advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var v=["rent","food","transport","utilities","phone","other"].map(function(k){return parseFloat(f[k].value)||0;}),sv=parseFloat(f.save.value)||0;
+var sum=v.reduce(function(a,b){return a+b;},0);
+if(!(sum>0)||sv<0||sv>=90)return fail("Please enter your monthly costs and a valid savings share.");
+var need=sum/(1-sv/100);
+show('<div>Monthly take-home salary you need</div><div class="big">'+money(need)+'</div><table><tr><td>Total monthly costs</td><td>'+money(sum)+'</td></tr><tr><td>Savings</td><td>'+money(need-sum)+'</td></tr><tr><td>Rent as share of salary</td><td>'+(v[0]/need*100).toFixed(0)+'%</td></tr><tr><td>Needed per year</td><td>'+money(need*12)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
